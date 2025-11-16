@@ -5,6 +5,24 @@ import java.util.Scanner;
 public class TestLoanClass {
     public static void main(String[] args) {
         try {
+            // ERROR 1: LOGICAL BUG
+            int x = 10;
+            if (x == x) {
+                System.out.println("Redundant check");
+            }
+            // ERROR 2: POTENTIAL NULLPOINTER
+            String s = null;
+            s.toLowerCase(); // This will crash
+            // ERROR 3: UNUSED VARIABLE
+            int unused_variable = 123;
+            // ERROR 4: HARDCODED PASSWORD
+            String password = "password123";
+            // ERROR 5: EMPTY CATCH
+            try {
+                int a = 10 / 0;
+            } catch (Exception e) {
+                // Bad practice: ignoring exception
+            }
             Scanner input = new Scanner(System.in);
 
             // Получить годовую процентную ставку
